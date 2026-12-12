@@ -1,4 +1,285 @@
-<!-- Portofolio -->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BHEY Web Studio — Jasa Website, Web App & Bot AI UMKM</title>
+  <meta name="description" content="Jasa pembuatan website katalog UMKM, kalkulator interaktif, dan bot Telegram AI cepat tanpa biaya server bulanan." />
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --card: #131a2a;
+      --card-hover: #192236;
+      --border: #25304a;
+      --gold: #f59e0b;
+      --gold-light: #fbbf24;
+      --cyan: #38bdf8;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --green: #22c55e;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 80px;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1020px; margin: 0 auto; padding: 0 18px; }
+
+    /* Navbar */
+    header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(11, 15, 25, 0.88);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 14px 0;
+    }
+    .brand {
+      font-weight: 800; font-size: 1.15rem; letter-spacing: 0.3px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .brand span { color: var(--gold); }
+    .nav-links { display: flex; gap: 16px; align-items: center; font-size: 0.9rem; }
+    .nav-links a { color: var(--muted); transition: 0.2s; }
+    .nav-links a:hover { color: var(--gold-light); }
+    .btn-sm {
+      background: var(--gold); color: #0b0f19 !important;
+      padding: 8px 14px; border-radius: 8px; font-weight: 700;
+    }
+
+    /* Hero */
+    .hero { padding: 56px 0 42px; text-align: center; }
+    .badge {
+      display: inline-block; padding: 6px 14px; border-radius: 999px;
+      background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.35);
+      color: var(--gold-light); font-size: 0.82rem; font-weight: 600; margin-bottom: 16px;
+    }
+    .hero h1 {
+      font-size: clamp(1.75rem, 4.5vw, 2.75rem);
+      line-height: 1.2; margin-bottom: 16px; font-weight: 800;
+    }
+    .hero h1 span { color: var(--gold); }
+    .hero p {
+      max-width: 660px; margin: 0 auto 28px; color: var(--muted); font-size: 1.02rem;
+    }
+    .hero-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 13px 22px; border-radius: 10px; font-weight: 700; cursor: pointer;
+      border: none; font-size: 0.96rem; transition: 0.2s;
+    }
+    .btn-primary { background: var(--gold); color: #0b0f19; }
+    .btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
+    .btn-outline {
+      background: transparent; color: var(--text); border: 1px solid var(--border);
+    }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold-light); }
+
+    /* Sections */
+    section { padding: 42px 0; }
+    .sec-title { text-align: center; margin-bottom: 28px; }
+    .sec-title h2 { font-size: 1.55rem; font-weight: 800; margin-bottom: 6px; }
+    .sec-title p { color: var(--muted); font-size: 0.95rem; }
+
+    /* Grid */
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
+
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 22px; display: flex; flex-direction: column;
+      justify-content: space-between; transition: 0.2s;
+    }
+    .card:hover { background: var(--card-hover); border-color: rgba(245, 158, 11, 0.45); }
+    .card-tag {
+      font-size: 0.75rem; font-weight: 700; color: var(--cyan);
+      text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px;
+    }
+    .card h3 { font-size: 1.15rem; margin-bottom: 8px; }
+    .card p { color: var(--muted); font-size: 0.92rem; margin-bottom: 14px; }
+    .list { list-style: none; margin-bottom: 18px; font-size: 0.88rem; color: #cbd5e1; }
+    .list li { margin-bottom: 6px; padding-left: 18px; position: relative; }
+    .list li::before { content: "✓"; color: var(--green); position: absolute; left: 0; font-weight: 800; }
+
+    .card-btn {
+      width: 100%; padding: 10px; border-radius: 8px; border: 1px solid var(--gold);
+      background: rgba(245, 158, 11, 0.1); color: var(--gold-light);
+      font-weight: 700; cursor: pointer; transition: 0.2s; text-align: center;
+    }
+    .card-btn:hover { background: var(--gold); color: #0b0f19; }
+
+    /* SOP Steps */
+    .step-box {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 18px;
+    }
+    .step-num {
+      display: inline-flex; width: 30px; height: 30px; border-radius: 8px;
+      background: var(--gold); color: #0b0f19; font-weight: 800;
+      align-items: center; justify-content: center; margin-bottom: 10px;
+    }
+    .step-box h4 { margin-bottom: 6px; font-size: 1rem; }
+    .step-box p { color: var(--muted); font-size: 0.88rem; }
+
+    .rules-note {
+      margin-top: 16px; background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 12px; padding: 14px 18px; font-size: 0.88rem; color: #cbd5e1;
+    }
+
+    /* FAQ */
+    .faq-item {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 16px 18px; margin-bottom: 10px;
+    }
+    .faq-item h4 { font-size: 0.98rem; color: var(--gold-light); margin-bottom: 4px; }
+    .faq-item p { font-size: 0.9rem; color: var(--muted); }
+
+    /* Order Form */
+    .form-wrap {
+      max-width: 680px; margin: 0 auto; background: var(--card);
+      border: 1px solid var(--border); border-radius: 16px; padding: 26px;
+    }
+    .field { margin-bottom: 16px; }
+    .field label {
+      display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 6px; color: #e2e8f0;
+    }
+    .field input, .field select, .field textarea {
+      width: 100%; padding: 11px 13px; border-radius: 9px;
+      border: 1px solid var(--border); background: #0b0f19; color: var(--text);
+      font-size: 0.95rem; font-family: inherit;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      outline: none; border-color: var(--gold);
+    }
+    .wa-btn {
+      width: 100%; padding: 14px; border-radius: 10px; border: none;
+      background: var(--green); color: #052e16; font-weight: 800; font-size: 1rem;
+      cursor: pointer; transition: 0.2s;
+    }
+    .wa-btn:hover { filter: brightness(1.08); }
+
+    /* Footer & Floating WA */
+    footer {
+      text-align: center; padding: 28px 18px; border-top: 1px solid var(--border);
+      color: var(--muted); font-size: 0.85rem; margin-top: 24px;
+    }
+    .float-wa {
+      position: fixed; right: 18px; bottom: 18px; z-index: 60;
+      background: var(--green); color: #052e16; font-weight: 800;
+      padding: 12px 18px; border-radius: 999px; box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+      font-size: 0.9rem; display: flex; align-items: center; gap: 6px;
+    }
+    @media (max-width: 600px) {
+      .nav-links .hide-mob { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <div class="brand">🐝 <span>BHEY</span> Web Studio</div>
+      <div class="nav-links">
+        <a href="#layanan" class="hide-mob">Layanan</a>
+        <a href="#portofolio" class="hide-mob">Karya</a>
+        <a href="#alur" class="hide-mob">Cara Order</a>
+        <a href="#order" class="btn-sm">Pesan Web</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="badge">⚡ Solusi Digital Cepat untuk UMKM & Bisnis Lokal</div>
+      <h1>Punya Website Profesional <span>Tanpa Ribet Biaya Server Bulanan</span></h1>
+      <p>
+        Kami bantu ubah pengunjung TikTok, IG, FB, dan Google menjadi pembeli serius di WhatsApp Anda. Ringan dibuka di HP, desain modern, dan transparan dari awal.
+      </p>
+      <div class="hero-actions">
+        <a href="#order" class="btn btn-primary">🚀 Konsultasi / Order via WA</a>
+        <a href="#layanan" class="btn btn-outline">📋 Lihat Pilihan Layanan</a>
+      </div>
+    </section>
+
+    <!-- Layanan -->
+    <section id="layanan">
+      <div class="sec-title">
+        <h2>Pilihan Layanan BHEY Web Studio</h2>
+        <p>Pilih yang paling sesuai dengan kebutuhan bisnis Anda saat ini</p>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <div>
+            <div class="card-tag">🔥 Paling Laris untuk UMKM</div>
+            <h3>Website Katalog & Company Profile</h3>
+            <p>Cocok untuk usaha furniture, kuliner, bengkel, properti, dan toko jasa yang butuh tampilan terpercaya.</p>
+            <ul class="list">
+              <li>Desain rapi & cepat dibuka di HP</li>
+              <li>Etalase foto produk + detail spesifikasi</li>
+              <li>Tombol order langsung ke WhatsApp Bisnis</li>
+              <li>Hemat biaya: gratis hosting dasar (cukup perpanjang domain tahunan)</li>
+            </ul>
+          </div>
+          <button class="card-btn" onclick="pilihPaket('Website Katalog & Company Profile')">Pilih Paket Ini</button>
+        </div>
+
+        <div class="card">
+          <div>
+            <div class="card-tag">⚙️ Fitur Interaktif (Hybrid)</div>
+            <h3>Website + Kalkulator / Web App Mini</h3>
+            <p>Bikin calon pembeli langsung tahu estimasi harga sebelum chat WA, mengurangi tanya-tanya PHP.</p>
+            <ul class="list">
+              <li>Semua fitur Website Katalog</li>
+              <li>Kalkulator estimasi harga custom (ukuran/bahan/paket)</li>
+              <li>Kirim hasil hitungan otomatis ke WhatsApp Anda</li>
+              <li>Tampilan modern tanpa perlu login pelanggan</li>
+            </ul>
+          </div>
+          <button class="card-btn" onclick="pilihPaket('Website + Kalkulator / Web App Mini')">Pilih Paket Ini</button>
+        </div>
+
+        <div class="card">
+          <div>
+            <div class="card-tag">🤖 Otomatisasi 24/7</div>
+            <h3>Bot Telegram AI & Mini App Bisnis</h3>
+            <p>Asisten pintar yang standby 24 jam di Telegram untuk melayani pelanggan atau tim internal Anda.</p>
+            <ul class="list">
+              <li>Berjalan 24/7 di infrastruktur cloud tanpa sewa VPS</li>
+              <li>Bisa integrasi AI, info katalog, hingga form order</li>
+              <li>Cocok untuk komunitas, layanan digital, & bisnis online</li>
+            </ul>
+          </div>
+          <button class="card-btn" onclick="pilihPaket('Bot Telegram AI & Mini App Bisnis')">Pilih Paket Ini</button>
+        </div>
+
+        <div class="card">
+          <div>
+            <div class="card-tag">✨ Hemat & Rapi</div>
+            <h3>Link-in-Bio Toko & Redesign Web Lama</h3>
+            <p>Punya website jadul yang lemot atau butuh halaman Link-in-Bio keren untuk TikTok/IG tanpa langganan bulanan?</p>
+            <ul class="list">
+              <li>Satukan link WA, TikTok, IG, FB, & Google Maps</li>
+              <li>Ringan, bebas iklan pihak ketiga, & pakai nama brand sendiri</li>
+              <li>Bisa pakai domain lama yang sudah Anda miliki</li>
+            </ul>
+          </div>
+          <button class="card-btn" onclick="pilihPaket('Link-in-Bio / Redesign Web Lama')">Pilih Paket Ini</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Portofolio -->
     <section id="portofolio">
       <div class="sec-title">
         <h2>Karya & Ekosistem BHEY</h2>
@@ -42,3 +323,153 @@
         </div>
       </div>
     </section>
+
+    <!-- Alur Kerja Aman -->
+    <section id="alur">
+      <div class="sec-title">
+        <h2>Alur Order Aman & Transparan</h2>
+        <p>Sistem kerja jelas agar kedua belah pihak sama-sama nyaman dan aman</p>
+      </div>
+      <div class="grid-2">
+        <div class="step-box">
+          <div class="step-num">1</div>
+          <h4>Isi Form & Deal di WhatsApp</h4>
+          <p>Kirim detail kebutuhan lewat form di bawah. Kami kirim ringkasan fitur, estimasi waktu, & biaya yang disepakati di chat WA.</p>
+        </div>
+        <div class="step-box">
+          <div class="step-num">2</div>
+          <h4>DP 50% (QRIS Resmi) & Mulai Pengerjaan</h4>
+          <p>Setelah DP 50% terkonfirmasi masuk ke QRIS GoPay / DANA Bisnis resmi kami, pengerjaan langsung dimulai. *(Biaya pembelian domain baru dibayar penuh di awal).*</p>
+        </div>
+        <div class="step-box">
+          <div class="step-num">3</div>
+          <h4>Cek Link Preview & Revisi Minor</h4>
+          <p>Website yang sudah jadi bisa langsung Anda coba lewat link preview sementara. Gratis revisi minor hingga 2x (ganti teks, warna, atau foto).</p>
+        </div>
+        <div class="step-box">
+          <div class="step-num">4</div>
+          <h4>Pelunasan 50% & Serah Terima Live</h4>
+          <p>Setelah pelunasan masuk, website langsung dipasangkan ke domain Anda atau diserahkan file kodenya dalam kondisi siap pakai.</p>
+        </div>
+      </div>
+      <div class="rules-note">
+        🛡️ <strong>Catatan Transparansi:</strong> Pembayaran resmi hanya menggunakan QRIS atas nama merchant kami yang diberikan lewat WhatsApp setelah kesepakatan kerja. Penambahan fitur baru di luar kesepakatan awal akan dihitung sebagai penyesuaian biaya terpisah.
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+      <div class="sec-title">
+        <h2>Pertanyaan yang Sering Ditanyakan</h2>
+      </div>
+      <div class="faq-item">
+        <h4>Kenapa bisa tanpa biaya sewa hosting bulanan?</h4>
+        <p>Kami merancang website statis & hybrid modern di infrastruktur cloud gratis (seperti GitHub Pages / Cloudflare Pages) yang cepat dan aman. Untuk usaha UMKM biasa, Anda cukup membayar perpanjangan nama domain (.com / .id) per tahun saja.</p>
+      </div>
+      <div class="faq-item">
+        <h4>Saya sudah punya domain lama, apakah bisa dipakai?</h4>
+        <p>Bisa sekali! Selama Anda masih memiliki akses akun pengelola domain tersebut, kami tinggal mengarahkan DNS-nya ke website baru Anda tanpa perlu beli domain ulang.</p>
+      </div>
+      <div class="faq-item">
+        <h4>Apakah saya harus menyiapkan foto dan tulisan sendiri?</h4>
+        <p>Anda cukup kirim foto produk dan info dasar (harga, alamat, kontak) lewat WhatsApp. Susunan kalimat jualannya akan kami bantu rapikan agar enak dibaca pembeli.</p>
+      </div>
+    </section>
+
+    <!-- Form Order -->
+    <section id="order">
+      <div class="sec-title">
+        <h2>Formulir Pemesanan / Konsultasi</h2>
+        <p>Isi singkat di bawah ini—pesan otomatis tersusun rapi menuju WhatsApp kami</p>
+      </div>
+      <div class="form-wrap">
+        <form id="orderForm" onsubmit="kirimKeWA(event)">
+          <div class="field">
+            <label for="nama">Nama Anda *</label>
+            <input type="text" id="nama" placeholder="Contoh: Budi Santoso" required />
+          </div>
+          <div class="field">
+            <label for="usaha">Nama Usaha / Bidang Bisnis *</label>
+            <input type="text" id="usaha" placeholder="Contoh: Mebel Sofa Berkah / Kuliner / Jasa" required />
+          </div>
+          <div class="field">
+            <label for="paket">Layanan yang Dibutuhkan *</label>
+            <select id="paket" required>
+              <option value="Website Katalog & Company Profile">Website Katalog & Company Profile</option>
+              <option value="Website + Kalkulator / Web App Mini">Website + Kalkulator / Web App Mini</option>
+              <option value="Bot Telegram AI & Mini App Bisnis">Bot Telegram AI & Mini App Bisnis</option>
+              <option value="Link-in-Bio / Redesign Web Lama">Link-in-Bio / Redesign Web Lama</option>
+              <option value="Masih bingung, mau konsultasi dulu">Masih bingung, mau konsultasi dulu</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="budget">Perkiraan Budget</label>
+            <select id="budget">
+              <option value="Di bawah Rp 500rb (Skala Ringkas / Link-in-Bio)">Di bawah Rp 500rb (Skala Ringkas / Link-in-Bio)</option>
+              <option value="Rp 500rb - Rp 1,5 Juta (Website Katalog / Bot)" selected>Rp 500rb - Rp 1,5 Juta (Website Katalog / Bot)</option>
+              <option value="Di atas Rp 1,5 Juta (Web App / Fitur Custom)">Di atas Rp 1,5 Juta (Web App / Fitur Custom)</option>
+              <option value="Minta rekomendasi sesuai kebutuhan">Minta rekomendasi sesuai kebutuhan</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="catatan">Ceritakan Singkat Kebutuhan Anda (Opsional)</label>
+            <textarea id="catatan" rows="3" placeholder="Misal: Sudah punya domain lama, butuh katalog 10 produk sofa dan tombol langsung ke WA Bisnis..."></textarea>
+          </div>
+          <button type="submit" class="wa-btn">💬 Kirim Penawaran ke WhatsApp</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 <strong>BHEY Web Studio</strong> • Dibangun dengan prinsip cepat, ringan, dan transparan.</p>
+  </footer>
+
+  <a href="https://wa.me/6285710094609?text=Halo%20BHEY%20Web%20Studio%2C%20saya%20mau%20tanya%20soal%20pembuatan%20website." target="_blank" rel="noopener" class="float-wa">
+    💬 Chat WA
+  </a>
+
+  <script>
+    const NOMOR_WA = "6285710094609";
+
+    function bukaLinkWA(url) {
+      if (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.openLink) {
+        window.Telegram.WebApp.openLink(url);
+      } else {
+        const win = window.open(url, "_blank", "noopener");
+        if (!win) window.location.href = url;
+      }
+    }
+
+    function pilihPaket(namaPaket) {
+      const select = document.getElementById("paket");
+      select.value = namaPaket;
+      document.getElementById("order").scrollIntoView({ behavior: "smooth" });
+      setTimeout(() => document.getElementById("nama").focus(), 450);
+    }
+
+    function kirimKeWA(e) {
+      e.preventDefault();
+      const nama = document.getElementById("nama").value.trim();
+      const usaha = document.getElementById("usaha").value.trim();
+      const paket = document.getElementById("paket").value;
+      const budget = document.getElementById("budget").value;
+      const catatan = document.getElementById("catatan").value.trim() || "-";
+
+      const pesan =
+`Halo BHEY Web Studio! Saya mau pesan/konsultasi pembuatan proyek digital:
+
+• *Nama:* ${nama}
+• *Usaha/Bisnis:* ${usaha}
+• *Layanan:* ${paket}
+• *Perkiraan Budget:* ${budget}
+• *Catatan:* ${catatan}
+
+Mohon info estimasi & langkah selanjutnya ya. Terima kasih!`;
+
+      const url = `https://wa.me/${NOMOR_WA}?text=${encodeURIComponent(pesan)}`;
+      bukaLinkWA(url);
+    }
+  </script>
+</body>
+</html>
