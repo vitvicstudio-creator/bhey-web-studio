@@ -456,7 +456,7 @@
 
   <footer>
     <p>© 2026 <strong>BHEY Web Studio</strong> • Dibangun dengan prinsip cepat, ringan, dan transparan.</p>
-    <button type="button" class="partner-trigger" onclick="bukaPartnerModal()">🤝 Buat Link Partner Marketing</button>
+    <p style="font-size:0.75rem;margin-top:6px;opacity:0.6;">BHEY Studio Official</p>
   </footer>
 
   <a id="floatWaBtn" href="https://wa.me/6285710094609?text=Halo%20BHEY%20Web%20Studio%2C%20saya%20mau%20tanya%20soal%20pembuatan%20website." target="_blank" rel="noopener" class="float-wa">
@@ -616,6 +616,32 @@ Mohon info estimasi & langkah selanjutnya ya. Terima kasih!`;
     function tutupPartnerModal() {
       document.getElementById("partnerModal").classList.remove("show");
     }
+
+    // Akses Rahasia Panglima: Tap 5x logo "BHEY Web Studio" atau buka ?admin=1
+    let logoTap = 0;
+    document.querySelector(".brand").addEventListener("click", () => {
+      logoTap++;
+      if (logoTap >= 5) { logoTap = 0; bukaPartnerModal(); }
+      setTimeout(() => { logoTap = 0; }, 2000);
+    });
+    if (new URLSearchParams(window.location.search).get("admin") === "1") bukaPartnerModal();
+
+    // Override prefix kode Marketing biar selalu pakai "MK-"
+    const _origClean = cleanRefCode;
+    updatePartnerPreview = function () {
+      const raw = _origClean(document.getElementById("partnerInput").value).replace(/^MK-/, "") || "BUDI";
+      document.getElementById("partnerLinkOut").textContent = `${getPartnerBaseUrl()}?ref=MK-${raw}`;
+    };
+    copyPartnerLink = function () {
+      const raw = _origClean(document.getElementById("partnerInput").value).replace(/^MK-/, "") || "BUDI";
+      copyTextSafe(`${getPartnerBaseUrl()}?ref=MK-${raw}`, `✅ Link Marketing MK-${raw} disalin!`);
+    };
+    copyPartnerPitch = function () {
+      const raw = _origClean(document.getElementById("partnerInput").value).replace(/^MK-/, "") || "BUDI";
+      const link = `${getPartnerBaseUrl()}?ref=MK-${raw}`;
+      const pitch = `Halo Kak, maaf ganggu waktunya 🙏\nAku lagi bantu promoin jasa pembuatan Website Katalog UMKM & Bot AI di BHEY Web Studio (tanpa biaya server bulanan, bayar 1x aja).\n\nKalau daftar lewat link di bawah ini, otomatis dapat *Bonus Gratis Setup 5 Produk Awal + 3 Poster/Stiker Promo AI*!\n\nCek info & contohnya di sini ya Kak:\n${link}`;
+      copyTextSafe(pitch, `✅ Teks WA Marketing MK-${raw} siap kirim ke temanmu!`);
+    };
   </script>
 
   <!-- === MULAI BHEY SMART PROMO BANNER === -->
