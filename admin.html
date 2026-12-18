@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BHEY Studio — Command Center & Kalkulator MK</title>
+  <style>
+    :root {
+      --bg: #070b14; --card: #111827; --card2: #1e293b; --border: #283548;
+      --gold: #f59e0b; --gold2: #fbbf24; --cyan: #38bdf8; --green: #22c55e;
+      --red: #ef4444; --text: #f8fafc; --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #172038, var(--bg) 65%);
+      color: var(--text); min-height: 100vh; padding-bottom: 72px;
+    }
+    .wrap { max-width: 540px; margin: 0 auto; padding: 14px; }
+    .hidden { display: none !important; }
+
+    /* PIN Lock Screen */
+    .lock-screen {
+      min-height: 90vh; display: flex; align-items: center; justify-content: center;
+    }
+    .lock-box {
+      width: 100%; max-width: 340px; background: var(--card); border: 1.5px solid var(--gold);
+      border-radius: 18px; padding: 24px; text-align: center; box-shadow: 0 18px 40px rgba(0,0,0,0.5);
+    }
+    .lock-box h2 { color: var(--gold2); font-size: 1.25rem; margin-bottom: 6px; }
+    .lock-box p { color: var(--muted); font-size: 0.85rem; margin-bottom: 14px; }
+
+    /* Topbar & Tabs */
+    .topbar {
+      display: flex; justify-content: space-between; align-items: center;
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 10px 14px; margin-bottom: 10px;
+    }
+    .brand { font-weight: 900; font-size: 1rem; color: var(--gold2); }
+    .brand small { display: block; font-size: 0.7rem; color: var(--muted); font-weight: 600; }
+
+    .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 12px; }
+    .tab-btn {
+      background: var(--card); border: 1px solid var(--border); color: var(--muted);
+      border-radius: 11px; padding: 9px 4px; font-size: 0.78rem; font-weight: 800; cursor: pointer;
+    }
+    .tab-btn.active { background: var(--gold); color: #090d16; border-color: var(--gold2); }
+
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 15px;
+      padding: 14px; margin-bottom: 11px;
+    }
+    .card h3 { font-size: 0.95rem; color: var(--gold2); margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+
+    label { display: block; font-size: 0.76rem; color: var(--muted); margin-bottom: 4px; font-weight: 600; }
+    input, select, textarea {
+      width: 100%; padding: 9px 11px; border-radius: 9px; border: 1px solid var(--border);
+      background: #090d16; color: var(--text); font-size: 0.88rem; margin-bottom: 9px; font-family: inherit;
+    }
+    input:focus, select:focus { outline: none; border-color: var(--gold); }
+
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .row-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 9px; }
+    .chip {
+      background: var(--card2); border: 1px solid var(--border); color: #cbd5e1;
+      border-radius: 8px; padding: 6px 4px; font-size: 0.72rem; font-weight: 700; cursor: pointer; text-align: center;
+    }
+    .chip:hover { border-color: var(--gold); color: var(--gold2); }
+
+    .btn {
+      border: none; border-radius: 10px; padding: 10px 12px; font-size: 0.82rem; font-weight: 800;
+      cursor: pointer; background: var(--gold); color: #090d16; text-align: center; display: inline-block; text-decoration: none;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn.green { background: var(--green); color: #041d0d; }
+    .btn.cyan { background: var(--cyan); color: #061826; }
+    .btn.dark { background: var(--card2); color: var(--text); border: 1px solid var(--border); }
+    .btn.red { background: rgba(239,68,68,0.2); color: #fca5a5; border: 1px solid var(--red); }
+    .btn.full { width: 100%; }
+
+    /* Result Box */
+    .res-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin: 8px 0; }
+    .res-box { background: #090d16; border: 1px solid var(--border); border-radius: 10px; padding: 9px; }
+    .res-box span { display: block; font-size: 0.7rem; color: var(--muted); }
+    .res-box strong { font-size: 1rem; font-weight: 900; }
+    .sop-box {
+      background: rgba(56,189,248,0.08); border: 1px solid rgba(56,189,248,0.3);
+      border-radius: 10px; padding: 10px; font-size: 0.78rem; line-height: 1.5; margin-bottom: 10px;
+    }
+
+    /* MK Item & Deal Item */
+    .list-item {
+      background: var(--card2); border: 1px solid var(--border); border-radius: 11px;
+      padding: 10px; margin-bottom: 8px; font-size: 0.82rem;
+    }
+    .list-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 5px; }
+    .badge { font-size: 0.68rem; font-weight: 800; padding: 2px 7px; border-radius: 99px; background: rgba(245,158,11,0.2); color: var(--gold2); }
+    .badge.paid { background: rgba(34,197,94,0.2); color: #4ade80; }
+
+    .asset-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+    .asset-link {
+      background: var(--card2); border: 1px solid var(--border); border-radius: 10px;
+      padding: 10px; text-decoration: none; color: var(--text); font-size: 0.8rem; font-weight: 700;
+      display: flex; align-items: center; gap: 7px;
+    }
+    .asset-link:hover { border-color: var(--gold); }
+
+    .chk-row { display: flex; align-items: center; gap: 9px; padding: 7px 0; border-bottom: 1px solid rgba(255,255,255,0.06); font-size: 0.83rem; cursor: pointer; }
+    .chk-row input { width: 17px; height: 17px; margin: 0; accent-color: var(--green); }
+
+    .toast {
+      position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%) translateY(20px);
+      background: #0f172a; border: 1px solid var(--gold); color: #fff; padding: 9px 16px;
+      border-radius: 99px; font-size: 0.8rem; font-weight: 700; opacity: 0; pointer-events: none; transition: 0.22s; z-index: 99;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- LOCK SCREEN -->
+  <div id="lockScreen" class="lock-screen">
+    <div class="lock-box">
+      <h2>🔐 Markas Admin BHEY</h2>
+      <p>Khusus Panglima SayNo. Masukkan PIN untuk mengelola MK, Kalkulator &amp; Link Studio.</p>
+      <input type="password" id="pinInput" inputmode="numeric" placeholder="Masukkan PIN (Default: 660)" style="text-align:center;font-size:1.1rem;letter-spacing:3px;" />
+      <button class="btn full" onclick="unlockAdmin()">BUKA MARKAS 🚀</button>
+    </div>
+  </div>
+
+  <!-- MAIN ADMIN DASHBOARD -->
+  <div id="adminApp" class="hidden">
+    <div class="topbar">
+      <div class="brand">🐝 BHEY COMMAND CENTER <small>Web Studio • Pasukan MK • Aset</small></div>
+      <button class="btn dark" style="padding:6px 10px;font-size:0.74rem;" onclick="lockAdmin()">🔒 Kunci</button>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="openTab('calc', this)">🧮 Kalkulator</button>
+      <button class="tab-btn" onclick="openTab('mk', this)">🤝 Pasukan MK</button>
+      <button class="tab-btn" onclick="openTab('assets', this)">🌐 Aset &amp; Misi</button>
+    </div>
+
+    <!-- TAB 1: KALKULATOR ANTI-TEKOR & RIWAYAT DEAL -->
+    <div id="tab-calc">
+      <div class="card">
+        <h3>🧮 Kalkulator Komisi &amp; Deal Anti-Tekor</h3>
+        <label>Pilih Marketing (MK)</label>
+        <select id="cMkSelect" onchange="calcUpdate()"></select>
+
+        <div class="row-2">
+          <div>
+            <label>Nama Usaha / Klien</label>
+            <input type="text" id="cClient" placeholder="Contoh: Sofa Berkah" />
+          </div>
+          <div>
+            <label>Komisi MK (%)</label>
+            <select id="cPct" onchange="calcUpdate()">
+              <option value="0">0% (Tanpa MK)</option>
+              <option value="15">15% (Standar Ringan)</option>
+              <option value="20" selected>20% (Layak &amp; Aman)</option>
+              <option value="25">25% (MK Jago Closing)</option>
+            </select>
+          </div>
+        </div>
+
+        <label>Total Harga Deal ke Klien (Rp)</label>
+        <input type="number" id="cPrice" value="500000" oninput="calcUpdate()" />
+        <div class="row-3">
+          <button class="chip" onclick="setPrice(300000)">300rb (Bio)</button>
+          <button class="chip" onclick="setPrice(500000)">500rb (UMKM)</button>
+          <button class="chip" onclick="setPrice(900000)">900rb (Hybrid)</button>
+        </div>
+
+        <label>Biaya Domain / Modal Luar (Rp) — <i>Dipisah sebelum bagi komisi!</i></label>
+        <input type="number" id="cCost" value="0" oninput="calcUpdate()" />
+        <div class="row-3">
+          <button class="chip" onclick="setCost(0)">Rp 0 (Gratis)</button>
+          <button class="chip" onclick="setCost(25000)">25rb (.my.id)</button>
+          <button class="chip" onclick="setCost(200000)">200rb (.com)</button>
+        </div>
+
+        <div class="res-grid">
+          <div class="res-box"><span>Jasa Bersih BHEY</span><strong style="color:var(--cyan)" id="rJasa">Rp 500.000</strong></div>
+          <div class="res-box"><span>Total Komisi MK</span><strong style="color:var(--gold2)" id="rMk">Rp 100.000</strong></div>
+          <div class="res-box"><span>Nett Panglima (BHEY)</span><strong style="color:var(--green)" id="rBhey">Rp 400.000</strong></div>
+          <div class="res-box"><span>Cair MK per Tahap (50%)</span><strong style="color:#fda4af" id="rStage">Rp 50.000</strong></div>
+        </div>
+
+        <div class="sop-box" id="rSop"></div>
+
+        <div class="row-2" style="margin-bottom:7px;">
+          <button class="btn green" onclick="saveDeal()">💾 Catat Deal Ini</button>
+          <button class="btn cyan" onclick="sendSlipToMk()">📲 Kirim Hitungan ke WA MK</button>
+        </div>
+        <button class="btn dark full" onclick="sendInvoiceToClient()">🧾 Salin Tagihan DP untuk Klien</button>
+      </div>
+
+      <div class="card">
+        <h3>📒 Catatan Deal &amp; Status Komisi MK <span style="font-size:0.75rem;color:var(--muted)" id="dealCount">0 Deal</span></h3>
+        <div id="dealList"><p style="font-size:0.8rem;color:var(--muted)">Belum ada deal tercatat.</p></div>
+      </div>
+    </div>
+
+    <!-- TAB 2: MANAJEMEN PASUKAN MK & REKRUT -->
+    <div id="tab-mk" class="hidden">
+      <div class="card">
+        <h3>➕ Daftarkan MK Resmi Baru</h3>
+        <div class="row-2">
+          <div>
+            <label>Nama Teman / MK</label>
+            <input type="text" id="mName" placeholder="Contoh: Budi" />
+          </div>
+          <div>
+            <label>Kode Unik (Otomatis MK-)</label>
+            <input type="text" id="mCode" placeholder="BUDI" />
+          </div>
+        </div>
+        <div class="row-2">
+          <div>
+            <label>Nomor WA MK</label>
+            <input type="tel" id="mWa" placeholder="08123456789" />
+          </div>
+          <div>
+            <label>Rekening / DANA / GoPay MK</label>
+            <input type="text" id="mPay" placeholder="DANA 0812..." />
+          </div>
+        </div>
+        <button class="btn full" onclick="addMk()">✅ Simpan MK &amp; Buat Link Unik</button>
+      </div>
+
+      <div class="card">
+        <h3>📢 Rekrut Calon MK Baru via WA</h3>
+        <label>Nomor WA Calon MK (Opsional, kosong = tinggal copy)</label>
+        <input type="tel" id="recruitWa" placeholder="0812..." />
+        <button class="btn green full" onclick="sendRecruitPitch()">💬 Kirim Penjelasan &amp; Tawaran MK (0 Modal, 20%)</button>
+      </div>
+
+      <div class="card">
+        <h3>👥 Daftar Pasukan MK Terdaftar</h3>
+        <div id="mkList"></div>
+      </div>
+    </div>
+
+    <!-- TAB 3: MARKAS ASET & CHECKLIST MISI -->
+    <div id="tab-assets" class="hidden">
+      <div class="card">
+        <h3>🔗 Pintu Cepat Seluruh Aset BHEY</h3>
+        <div class="asset-grid">
+          <a class="asset-link" href="https://vitvicstudio-creator.github.io/bhey-web-studio/" target="_blank">💼 BHEY Web Studio</a>
+          <a class="asset-link" href="https://vitvicstudio-creator.github.io/bhey/" target="_blank">🐝 Official Hub</a>
+          <a class="asset-link" href="https://vitvicstudio-creator.github.io/bhey-preview/" target="_blank">🛋️ Demo Sofa</a>
+          <a class="asset-link" href="https://vitvicstudio-creator.github.io/bhey-ai-demo/" target="_blank">🤖 BHEY-AI v2.1</a>
+          <a class="asset-link" href="https://t.me/BotNoSay_bot" target="_blank">✈️ @BotNoSay_bot</a>
+          <a class="asset-link" href="https://sayno-bhey-bot.vitvicstudio.workers.dev/setup" target="_blank">⚙️ Setup Worker</a>
+          <a class="asset-link" href="https://vitvicstudio-creator.github.io/bhey-death-drive/" target="_blank">🏎️ Death Drive</a>
+          <a class="asset-link" href="https://vitvicstudio-creator.github.io/bhey-colorline/" target="_blank">🧩 Color Line</a>
+          <a class="asset-link" href="https://vitvicstudio-creator.github.io/bhey-tap-arena/" target="_blank">⚡ Tap Arena</a>
+          <a class="asset-link" href="https://vitvicstudio-creator.github.io/bhey-tap-chill/" target="_blank">🫧 Tap &amp; Chill</a>
+          <a class="asset-link" href="https://vitvicstudio-creator.github.io/bhey-snake/" target="_blank">🐍 Cyber Snake</a>
+          <a class="asset-link" href="https://wa.me/6285710094609" target="_blank">📲 WA Bisnis BHEY</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>🎯 Checklist Misi Utama BHEY Studio</h3>
+        <div id="missionList"></div>
+      </div>
+
+      <div class="card">
+        <h3>⚙️ Pengaturan PIN Admin</h3>
+        <div class="row-2">
+          <input type="password" id="newPin" placeholder="PIN Baru (min 3 angka)" />
+          <button class="btn dark" onclick="changePin()">Ganti PIN</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  const STUDIO_URL = "https://vitvicstudio-creator.github.io/bhey-web-studio/";
+  const WA_BISNIS = "6285710094609";
+  const KEY_MK = "bhey_admin_mks_v1";
+  const KEY_DEALS = "bhey_admin_deals_v1";
+  const KEY_PIN = "bhey_admin_pin_v1";
+  const KEY_CHK = "bhey_admin_chk_v1";
+
+  const MISSIONS = [
+    "Update bhey-web-studio/index.html dengan kode MK- & akses rahasia",
+    "Daftarkan kawan pertama jadi MK resmi & kirim teks jualannya",
+    "Monetag tembus $5 → cairkan untuk modal $25 Google Play Console",
+    "PoinKita: Set DEV_MODE = false & sambungkan AdMob SDK di Android Studio",
+    "Siapkan 12 Tester x 14 Hari untuk rilis PoinKita di Play Store"
+  ];
+
+  let mks = JSON.parse(localStorage.getItem(KEY_MK) || "[]");
+  let deals = JSON.parse(localStorage.getItem(KEY_DEALS) || "[]");
+  let chks = JSON.parse(localStorage.getItem(KEY_CHK) || "{}");
+  let toastT = null;
+
+  function toast(msg) {
+    const el = document.getElementById("toast"); el.textContent = msg; el.classList.add("show");
+    clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove("show"), 2400);
+  }
+  const rp = (n) => "Rp " + Math.round(n || 0).toLocaleString("id-ID");
+  const normWA = (p) => {
+    let s = String(p || "").replace(/[^0-9]/g, "");
+    if (s.startsWith("0")) s = "62" + s.slice(1);
+    return s;
+  };
+  const cleanCode = (s) => "MK-" + String(s || "").trim().toUpperCase().replace(/^MK-/, "").replace(/[^A-Z0-9_]/g, "");
+
+  // --- PIN LOCK ---
+  function getPin() { return localStorage.getItem(KEY_PIN) || "660"; }
+  function unlockAdmin() {
+    if (document.getElementById("pinInput").value === getPin()) {
+      document.getElementById("lockScreen").classList.add("hidden");
+      document.getElementById("adminApp").classList.remove("hidden");
+      sessionStorage.setItem("bhey_unlocked", "1");
+      renderAll();
+    } else toast("❌ PIN salah!");
+  }
+  function lockAdmin() {
+    sessionStorage.removeItem("bhey_unlocked");
+    document.getElementById("pinInput").value = "";
+    document.getElementById("adminApp").classList.add("hidden");
+    document.getElementById("lockScreen").classList.remove("hidden");
+  }
+  function changePin() {
+    const np = document.getElementById("newPin").value.trim();
+    if (np.length < 3) return toast("PIN minimal 3 karakter!");
+    localStorage.setItem(KEY_PIN, np); document.getElementById("newPin").value = "";
+    toast("✅ PIN Admin berhasil diubah!");
+  }
+  if (sessionStorage.getItem("bhey_unlocked") === "1") {
+    document.getElementById("lockScreen").classList.add("hidden");
+    document.getElementById("adminApp").classList.remove("hidden");
+  }
+  document.getElementById("pinInput").addEventListener("keydown", (e) => { if (e.key === "Enter") unlockAdmin(); });
+
+  function openTab(id, btn) {
+    document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+    ["calc", "mk", "assets"].forEach((t) => document.getElementById("tab-" + t).classList.toggle("hidden", t !== id));
+  }
+
+  // --- KALKULATOR ---
+  function setPrice(v) { document.getElementById("cPrice").value = v; calcUpdate(); }
+  function setCost(v) { document.getElementById("cCost").value = v; calcUpdate(); }
+
+  function getCalc() {
+    const mkIdx = document.getElementById("cMkSelect").value;
+    const mk = mkIdx !== "" ? mks[Number(mkIdx)] : null;
+    const price = Math.max(0, Number(document.getElementById("cPrice").value) || 0);
+    const cost = Math.max(0, Number(document.getElementById("cCost").value) || 0);
+    const pct = mk ? (Number(document.getElementById("cPct").value) || 0) : 0;
+    const jasa = Math.max(0, price - cost);
+    const mkFee = Math.round((jasa * pct) / 100);
+    const bheyNet = Math.max(0, jasa - mkFee);
+    const dpTagihan = cost + Math.round(jasa * 0.5);
+    const lunasTagihan = price - dpTagihan;
+    const mkStage = Math.round(mkFee * 0.5);
+    return { mk, price, cost, pct, jasa, mkFee, bheyNet, dpTagihan, lunasTagihan, mkStage };
+  }
+
+  function calcUpdate() {
+    const d = getCalc();
+    document.getElementById("rJasa").textContent = rp(d.jasa);
+    document.getElementById("rMk").textContent = rp(d.mkFee);
+    document.getElementById("rBhey").textContent = rp(d.bheyNet);
+    document.getElementById("rStage").textContent = rp(d.mkStage);
+    document.getElementById("rSop").innerHTML =
+      `<b>📌 Alur Aman SOP 2 Tahap:</b><br>` +
+      `1. <b>Saat Klien DP:</b> Tagih <b>${rp(d.dpTagihan)}</b> ${d.cost > 0 ? "(Domain Lunas + 50% Jasa)" : "(50% Jasa)"} → Cair ke MK: <b>${rp(d.mkStage)}</b><br>` +
+      `2. <b>Saat Pelunasan:</b> Tagih <b>${rp(d.lunasTagihan)}</b> → Cair sisa MK: <b>${rp(d.mkFee - d.mkStage)}</b>`;
+  }
+
+  function saveDeal() {
+    const d = getCalc();
+    const client = document.getElementById("cClient").value.trim() || "Klien Umum";
+    deals.unshift({
+      id: Date.now(), client, mkName: d.mk ? `${d.mk.name} (${d.mk.code})` : "Langsung",
+      mkWa: d.mk ? d.mk.wa : "", price: d.price, mkFee: d.mkFee, bheyNet: d.bheyNet,
+      status: "DP", date: new Date().toLocaleDateString("id-ID")
+    });
+    localStorage.setItem(KEY_DEALS, JSON.stringify(deals));
+    document.getElementById("cClient").value = "";
+    renderDeals(); toast("💾 Deal dicatat!");
+  }
+
+  function toggleDealStatus(id) {
+    const item = deals.find((x) => x.id === id);
+    if (!item) return;
+    item.status = item.status === "DP" ? "LUNAS" : "DP";
+    localStorage.setItem(KEY_DEALS, JSON.stringify(deals));
+    renderDeals();
+  }
+  function delDeal(id) {
+    deals = deals.filter((x) => x.id !== id);
+    localStorage.setItem(KEY_DEALS, JSON.stringify(deals));
+    renderDeals();
+  }
+
+  function sendSlipToMk() {
+    const d = getCalc();
+    if (!d.mk) return toast("Pilih MK dulu di atas!");
+    const client = document.getElementById("cClient").value.trim() || "Klien Baru";
+    const msg =
+      `Halo ${d.mk.name}! 🎉 Ada update deal BHEY Web Studio dari kodemu (${d.mk.code}):\n\n` +
+      `• Klien: ${client}\n• Jasa Bersih: ${rp(d.jasa)}\n• Komisi Kamu (${d.pct}%): *${rp(d.mkFee)}*\n` +
+      `• Cair Tahap 1 (saat klien DP): ${rp(d.mkStage)}\n• Cair Tahap 2 (saat lunas): ${rp(d.mkFee - d.mkStage)}\n` +
+      `• Tujuan Transfer: ${d.mk.pay || "-"}\n\nSemangat terus gas cari klien berikutnya! ☕🚀`;
+    window.open(`https://wa.me/${normWA(d.mk.wa)}?text=${encodeURIComponent(msg)}`, "_blank");
+  }
+
+  function sendInvoiceToClient() {
+    const d = getCalc();
+    const client = document.getElementById("cClient").value.trim() || "Kak";
+    const txt =
+      `Halo ${client}, berikut ringkasan deal pembuatan website di BHEY Web Studio:\n\n` +
+      `• Total Biaya: *${rp(d.price)}*\n` +
+      `• DP Awal (Mulai Pengerjaan): *${rp(d.dpTagihan)}*\n` +
+      `• Pelunasan (Setelah Preview OK): *${rp(d.lunasTagihan)}*\n` +
+      (d.mk ? `• Bonus Partner (${d.mk.code}): *Gratis Setup 5 Produk + 3 Poster Promo AI* 🎁\n` : "") +
+      `\nPembayaran resmi via QRIS BHEY Studio. Jika sudah oke, saya kirimkan QRIS-nya ya! 🙏`;
+    navigator.clipboard?.writeText(txt).then(() => toast("🧾 Tagihan klien disalin!")).catch(() => toast("Silakan salin manual."));
+  }
+
+  // --- PASUKAN MK ---
+  function addMk() {
+    const name = document.getElementById("mName").value.trim();
+    const rawCode = document.getElementById("mCode").value.trim() || name;
+    const wa = normWA(document.getElementById("mWa").value);
+    const pay = document.getElementById("mPay").value.trim();
+    if (!name || !wa) return toast("Isi minimal Nama & No. WA teman!");
+    mks.push({ id: Date.now(), name, code: cleanCode(rawCode), wa, pay });
+    localStorage.setItem(KEY_MK, JSON.stringify(mks));
+    ["mName", "mCode", "mWa", "mPay"].forEach((id) => document.getElementById(id).value = "");
+    renderAll(); toast("✅ MK berhasil didaftarkan!");
+  }
+
+  function copyMkLink(idx) {
+    const m = mks[idx]; const link = `${STUDIO_URL}?ref=${m.code}`;
+    navigator.clipboard?.writeText(link).then(() => toast(`🔗 Link ${m.code} disalin!`));
+  }
+
+  function sendKitToMk(idx) {
+    const m = mks[idx]; const link = `${STUDIO_URL}?ref=${m.code}`;
+    const msg =
+      `Halo ${m.name}! Ini amunisi resmi kamu sebagai Partner Marketing BHEY Web Studio 🤝🔥\n\n` +
+      `• Kode Resmimu: *${m.code}*\n• Komisi: *20% dari Jasa Bersih* per proyek deal\n• Link Khususmu:\n${link}\n\n` +
+      `--- TINGGAL TERUSKAN TEKS DI BAWAH KE CALON PEMBELI ---\n\n` +
+      `Halo Kak, maaf ganggu waktunya 🙏 Aku lagi bantu promoin jasa pembuatan Website Katalog UMKM & Bot AI di BHEY Web Studio (tanpa biaya server bulanan, bayar 1x aja).\n` +
+      `Kalau order lewat link ini, otomatis dapat *Bonus Gratis Setup 5 Produk + 3 Poster Promo AI*!\nCek contohnya di sini ya Kak:\n${link}`;
+    window.open(`https://wa.me/${m.wa}?text=${encodeURIComponent(msg)}`, "_blank");
+  }
+
+  function delMk(idx) {
+    mks.splice(idx, 1); localStorage.setItem(KEY_MK, JSON.stringify(mks)); renderAll();
+  }
+
+  function sendRecruitPitch() {
+    const wa = normWA(document.getElementById("recruitWa").value);
+    const pitch =
+      `Halo bro/sis! Aku lagi butuh partner bantu sebarin info jasa pembuatan Website UMKM & Toko Online dari BHEY Web Studio.\n\n` +
+      `• *0 Modal & Tanpa Target* (santai lewat WA / usaha sekitar rumah)\n` +
+      `• *Nggak Perlu Ngerti IT/Coding* — tugasmu cuma kenalin pemilik usaha, teknisnya aku semua yang kerjain\n` +
+      `• *Komisi 20% Bersih* (sekitar Rp 60rb – Rp 200rb+ per 1 web deal, cair pas DP & Lunas)\n\n` +
+      `Kalau minat nanti aku bikinin link khusus atas namamu ya! 🤝☕`;
+    if (wa) window.open(`https://wa.me/${wa}?text=${encodeURIComponent(pitch)}`, "_blank");
+    else navigator.clipboard?.writeText(pitch).then(() => toast("💬 Teks rekrut MK disalin!"));
+  }
+
+  // --- RENDER ---
+  function renderDeals() {
+    document.getElementById("dealCount").textContent = deals.length + " Deal";
+    const el = document.getElementById("dealList");
+    if (!deals.length) { el.innerHTML = `<p style="font-size:0.8rem;color:var(--muted)">Belum ada deal tercatat.</p>`; return; }
+    el.innerHTML = deals.map((d) => `
+      <div class="list-item">
+        <div class="list-head">
+          <strong>${d.client} <small style="color:var(--muted)">(${d.date})</small></strong>
+          <span class="badge ${d.status === "LUNAS" ? "paid" : ""}" style="cursor:pointer" onclick="toggleDealStatus(${d.id})">${d.status} ↻</span>
+        </div>
+        <div style="color:#cbd5e1;margin-bottom:6px">MK: <b>${d.mkName}</b> • Deal: ${rp(d.price)} • Komisi MK: <b style="color:var(--gold2)">${rp(d.mkFee)}</b> • BHEY: <b style="color:var(--green)">${rp(d.bheyNet)}</b></div>
+        <button class="btn red" style="padding:4px 8px;font-size:0.7rem" onclick="delDeal(${d.id})">Hapus</button>
+      </div>
+    `).join("");
+  }
+
+  function renderMks() {
+    const sel = document.getElementById("cMkSelect");
+    const oldVal = sel.value;
+    sel.innerHTML = `<option value="">-- Order Langsung (Tanpa MK) --</option>` +
+      mks.map((m, i) => `<option value="${i}">${m.name} (${m.code})</option>`).join("");
+    if (oldVal !== "" && mks[Number(oldVal)]) sel.value = oldVal;
+
+    const list = document.getElementById("mkList");
+    if (!mks.length) { list.innerHTML = `<p style="font-size:0.8rem;color:var(--muted)">Belum ada MK terdaftar. Tambahkan di atas!</p>`; return; }
+    list.innerHTML = mks.map((m, i) => `
+      <div class="list-item">
+        <div class="list-head">
+          <strong>${m.name} <span class="badge">${m.code}</span></strong>
+          <button class="btn red" style="padding:3px 7px;font-size:0.7rem" onclick="delMk(${i})">Hapus</button>
+        </div>
+        <div style="color:var(--muted);font-size:0.76rem;margin-bottom:7px">WA: ${m.wa} • Bayar: ${m.pay || "-"}</div>
+        <div class="row-2">
+          <button class="btn dark" style="padding:6px;font-size:0.74rem" onclick="copyMkLink(${i})">🔗 Copy Link</button>
+          <button class="btn green" style="padding:6px;font-size:0.74rem" onclick="sendKitToMk(${i})">📲 Kirim Paket ke WA</button>
+        </div>
+      </div>
+    `).join("");
+  }
+
+  function renderMissions() {
+    document.getElementById("missionList").innerHTML = MISSIONS.map((m, i) => `
+      <label class="chk-row">
+        <input type="checkbox" ${chks[i] ? "checked" : ""} onchange="toggleChk(${i}, this.checked)" />
+        <span style="${chks[i] ? "text-decoration:line-through;color:var(--muted)" : ""}">${m}</span>
+      </label>
+    `).join("");
+  }
+  function toggleChk(i, v) { chks[i] = v; localStorage.setItem(KEY_CHK, JSON.stringify(chks)); renderMissions(); }
+
+  function renderAll() { renderMks(); calcUpdate(); renderDeals(); renderMissions(); }
+  renderAll();
+</script>
+</body>
+</html>
