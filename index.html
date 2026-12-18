@@ -26,7 +26,7 @@
       background: var(--bg);
       color: var(--text);
       line-height: 1.6;
-      padding-bottom: 80px;
+      padding-bottom: 92px;
     }
 
     a { color: inherit; text-decoration: none; }
@@ -39,38 +39,31 @@
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
     }
-    .nav {
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 14px 0;
-    }
-    .brand {
-      font-weight: 800; font-size: 1.15rem; letter-spacing: 0.3px;
-      display: flex; align-items: center; gap: 8px;
-    }
+    .nav { display: flex; justify-content: space-between; align-items: center; padding: 14px 0; }
+    .brand { font-weight: 800; font-size: 1.15rem; letter-spacing: 0.3px; display: flex; align-items: center; gap: 8px; }
     .brand span { color: var(--gold); }
     .nav-links { display: flex; gap: 16px; align-items: center; font-size: 0.9rem; }
     .nav-links a { color: var(--muted); transition: 0.2s; }
     .nav-links a:hover { color: var(--gold-light); }
-    .btn-sm {
-      background: var(--gold); color: #0b0f19 !important;
-      padding: 8px 14px; border-radius: 8px; font-weight: 700;
-    }
+    .btn-sm { background: var(--gold); color: #0b0f19 !important; padding: 8px 14px; border-radius: 8px; font-weight: 700; }
 
     /* Hero */
-    .hero { padding: 56px 0 42px; text-align: center; }
+    .hero { padding: 52px 0 40px; text-align: center; }
     .badge {
       display: inline-block; padding: 6px 14px; border-radius: 999px;
       background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.35);
       color: var(--gold-light); font-size: 0.82rem; font-weight: 600; margin-bottom: 16px;
     }
-    .hero h1 {
-      font-size: clamp(1.75rem, 4.5vw, 2.75rem);
-      line-height: 1.2; margin-bottom: 16px; font-weight: 800;
+    .ref-hero-banner {
+      display: none; max-width: 640px; margin: 0 auto 18px;
+      background: linear-gradient(135deg, rgba(34, 197, 94, 0.18), rgba(245, 158, 11, 0.14));
+      border: 1.5px solid rgba(34, 197, 94, 0.55); border-radius: 12px;
+      padding: 10px 16px; font-size: 0.88rem; color: #dcfce7;
     }
+    .ref-hero-banner.show { display: block; }
+    .hero h1 { font-size: clamp(1.75rem, 4.5vw, 2.75rem); line-height: 1.2; margin-bottom: 16px; font-weight: 800; }
     .hero h1 span { color: var(--gold); }
-    .hero p {
-      max-width: 660px; margin: 0 auto 28px; color: var(--muted); font-size: 1.02rem;
-    }
+    .hero p { max-width: 660px; margin: 0 auto 28px; color: var(--muted); font-size: 1.02rem; }
     .hero-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
@@ -79,9 +72,7 @@
     }
     .btn-primary { background: var(--gold); color: #0b0f19; }
     .btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
-    .btn-outline {
-      background: transparent; color: var(--text); border: 1px solid var(--border);
-    }
+    .btn-outline { background: transparent; color: var(--text); border: 1px solid var(--border); }
     .btn-outline:hover { border-color: var(--gold); color: var(--gold-light); }
 
     /* Sections */
@@ -100,10 +91,7 @@
       justify-content: space-between; transition: 0.2s;
     }
     .card:hover { background: var(--card-hover); border-color: rgba(245, 158, 11, 0.45); }
-    .card-tag {
-      font-size: 0.75rem; font-weight: 700; color: var(--cyan);
-      text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px;
-    }
+    .card-tag { font-size: 0.75rem; font-weight: 700; color: var(--cyan); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px; }
     .card h3 { font-size: 1.15rem; margin-bottom: 8px; }
     .card p { color: var(--muted); font-size: 0.92rem; margin-bottom: 14px; }
     .list { list-style: none; margin-bottom: 18px; font-size: 0.88rem; color: #cbd5e1; }
@@ -118,10 +106,7 @@
     .card-btn:hover { background: var(--gold); color: #0b0f19; }
 
     /* SOP Steps */
-    .step-box {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 12px; padding: 18px;
-    }
+    .step-box { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px; }
     .step-num {
       display: inline-flex; width: 30px; height: 30px; border-radius: 8px;
       background: var(--gold); color: #0b0f19; font-weight: 800;
@@ -137,29 +122,23 @@
     }
 
     /* FAQ */
-    .faq-item {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 12px; padding: 16px 18px; margin-bottom: 10px;
-    }
+    .faq-item { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; margin-bottom: 10px; }
     .faq-item h4 { font-size: 0.98rem; color: var(--gold-light); margin-bottom: 4px; }
     .faq-item p { font-size: 0.9rem; color: var(--muted); }
 
     /* Order Form */
-    .form-wrap {
-      max-width: 680px; margin: 0 auto; background: var(--card);
-      border: 1px solid var(--border); border-radius: 16px; padding: 26px;
-    }
+    .form-wrap { max-width: 680px; margin: 0 auto; background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 26px; }
     .field { margin-bottom: 16px; }
-    .field label {
-      display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 6px; color: #e2e8f0;
-    }
+    .field label { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 6px; color: #e2e8f0; }
     .field input, .field select, .field textarea {
       width: 100%; padding: 11px 13px; border-radius: 9px;
       border: 1px solid var(--border); background: #0b0f19; color: var(--text);
       font-size: 0.95rem; font-family: inherit;
     }
-    .field input:focus, .field select:focus, .field textarea:focus {
-      outline: none; border-color: var(--gold);
+    .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--gold); }
+    .bonus-box {
+      background: rgba(34, 197, 94, 0.1); border: 1px dashed rgba(34, 197, 94, 0.45);
+      border-radius: 10px; padding: 10px 12px; font-size: 0.83rem; color: #bbf7d0; margin-top: 6px;
     }
     .wa-btn {
       width: 100%; padding: 14px; border-radius: 10px; border: none;
@@ -169,16 +148,42 @@
     .wa-btn:hover { filter: brightness(1.08); }
 
     /* Footer & Floating WA */
-    footer {
-      text-align: center; padding: 28px 18px; border-top: 1px solid var(--border);
-      color: var(--muted); font-size: 0.85rem; margin-top: 24px;
+    footer { text-align: center; padding: 28px 18px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.85rem; margin-top: 24px; }
+    .partner-trigger {
+      margin-top: 10px; display: inline-block; background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.35); color: var(--gold-light);
+      padding: 6px 12px; border-radius: 8px; font-size: 0.8rem; font-weight: 700; cursor: pointer;
     }
     .float-wa {
-      position: fixed; right: 18px; bottom: 18px; z-index: 60;
+      position: fixed; right: 16px; bottom: 72px; z-index: 60;
       background: var(--green); color: #052e16; font-weight: 800;
-      padding: 12px 18px; border-radius: 999px; box-shadow: 0 8px 24px rgba(0,0,0,0.45);
-      font-size: 0.9rem; display: flex; align-items: center; gap: 6px;
+      padding: 11px 16px; border-radius: 999px; box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+      font-size: 0.88rem; display: flex; align-items: center; gap: 6px;
     }
+
+    /* Partner Link Modal */
+    .p-modal-bg {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.78); backdrop-filter: blur(4px);
+      display: none; align-items: center; justify-content: center; z-index: 9999; padding: 16px;
+    }
+    .p-modal-bg.show { display: flex; }
+    .p-modal {
+      width: 100%; max-width: 420px; background: var(--card); border: 1px solid var(--gold);
+      border-radius: 16px; padding: 20px;
+    }
+    .p-modal h3 { color: var(--gold-light); font-size: 1.08rem; margin-bottom: 6px; }
+    .p-modal p { color: var(--muted); font-size: 0.84rem; margin-bottom: 12px; line-height: 1.45; }
+    .p-out {
+      background: #0b0f19; border: 1px solid var(--border); border-radius: 8px;
+      padding: 9px 10px; font-size: 0.8rem; color: var(--cyan); word-break: break-all; margin: 8px 0;
+    }
+    .p-btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+    .p-btn {
+      padding: 9px 10px; border-radius: 8px; border: none; font-weight: 800;
+      font-size: 0.82rem; cursor: pointer; background: var(--gold); color: #0b0f19;
+    }
+    .p-btn.sec { background: #1e293b; color: #f1f5f9; border: 1px solid var(--border); }
+
     @media (max-width: 600px) {
       .nav-links .hide-mob { display: none; }
     }
@@ -201,7 +206,10 @@
   <main class="container">
     <!-- Hero -->
     <section class="hero">
-      <div class="badge">⚡ Solusi Digital Cepat untuk UMKM & Bisnis Lokal</div>
+      <div class="badge">⚡ Solusi Digital Cepat untuk UMKM &amp; Bisnis Lokal</div>
+      <div id="refHeroBanner" class="ref-hero-banner">
+        🎁 <strong>Bonus Partner "<span id="refHeroName"></span>" Aktif!</strong> Order lewat link ini otomatis dapat <strong>Bonus Gratis Setup 5 Produk Awal + 3 Poster/Stiker Promo AI</strong>!
+      </div>
       <h1>Punya Website Profesional <span>Tanpa Ribet Biaya Server Bulanan</span></h1>
       <p>
         Kami bantu ubah pengunjung TikTok, IG, FB, dan Google menjadi pembeli serius di WhatsApp Anda. Ringan dibuka di HP, desain modern, dan transparan dari awal.
@@ -222,10 +230,10 @@
         <div class="card">
           <div>
             <div class="card-tag">🔥 Paling Laris untuk UMKM</div>
-            <h3>Website Katalog & Company Profile</h3>
+            <h3>Website Katalog &amp; Company Profile</h3>
             <p>Cocok untuk usaha furniture, kuliner, bengkel, properti, dan toko jasa yang butuh tampilan terpercaya.</p>
             <ul class="list">
-              <li>Desain rapi & cepat dibuka di HP</li>
+              <li>Desain rapi &amp; cepat dibuka di HP</li>
               <li>Etalase foto produk + detail spesifikasi</li>
               <li>Tombol order langsung ke WhatsApp Bisnis</li>
               <li>Hemat biaya: gratis hosting dasar (cukup perpanjang domain tahunan)</li>
@@ -252,12 +260,12 @@
         <div class="card">
           <div>
             <div class="card-tag">🤖 Otomatisasi 24/7</div>
-            <h3>Bot Telegram AI & Mini App Bisnis</h3>
+            <h3>Bot Telegram AI &amp; Mini App Bisnis</h3>
             <p>Asisten pintar yang standby 24 jam di Telegram untuk melayani pelanggan atau tim internal Anda.</p>
             <ul class="list">
               <li>Berjalan 24/7 di infrastruktur cloud tanpa sewa VPS</li>
               <li>Bisa integrasi AI, info katalog, hingga form order</li>
-              <li>Cocok untuk komunitas, layanan digital, & bisnis online</li>
+              <li>Cocok untuk komunitas, layanan digital, &amp; bisnis online</li>
             </ul>
           </div>
           <button class="card-btn" onclick="pilihPaket('Bot Telegram AI & Mini App Bisnis')">Pilih Paket Ini</button>
@@ -265,12 +273,12 @@
 
         <div class="card">
           <div>
-            <div class="card-tag">✨ Hemat & Rapi</div>
-            <h3>Link-in-Bio Toko & Redesign Web Lama</h3>
+            <div class="card-tag">✨ Hemat &amp; Rapi</div>
+            <h3>Link-in-Bio Toko &amp; Redesign Web Lama</h3>
             <p>Punya website jadul yang lemot atau butuh halaman Link-in-Bio keren untuk TikTok/IG tanpa langganan bulanan?</p>
             <ul class="list">
-              <li>Satukan link WA, TikTok, IG, FB, & Google Maps</li>
-              <li>Ringan, bebas iklan pihak ketiga, & pakai nama brand sendiri</li>
+              <li>Satukan link WA, TikTok, IG, FB, &amp; Google Maps</li>
+              <li>Ringan, bebas iklan pihak ketiga, &amp; pakai nama brand sendiri</li>
               <li>Bisa pakai domain lama yang sudah Anda miliki</li>
             </ul>
           </div>
@@ -282,13 +290,13 @@
     <!-- Portofolio -->
     <section id="portofolio">
       <div class="sec-title">
-        <h2>Karya & Ekosistem BHEY</h2>
+        <h2>Karya &amp; Ekosistem BHEY</h2>
         <p>6 proyek website UMKM, aplikasi AI bersuara, game HTML5, dan bot 24/7 yang sudah aktif</p>
       </div>
       <div class="grid-3">
         <div class="card">
           <div>
-            <div class="card-tag">Web App & Telegram Mini App</div>
+            <div class="card-tag">Web App &amp; Telegram Mini App</div>
             <h3>BHEY-AI v2.1</h3>
             <p>Aplikasi AI 0-Login: buat gambar HD, chatbot live (cuaca, kurs, berita), pembuat stiker GIF lokal, &amp; pembaca suara TTS gratis.</p>
           </div>
@@ -306,7 +314,7 @@
 
         <div class="card">
           <div>
-            <div class="card-tag">Mini Game HTML5 (Arcade & Zen)</div>
+            <div class="card-tag">Mini Game HTML5 (Arcade &amp; Zen)</div>
             <h3>BHEY Tap &amp; Chill</h3>
             <p>Game pecah gelembung warna-warni dengan efek suara Web Audio otomatis, sistem Combo x4, Mode Arcade 30s &amp; Zen santai.</p>
           </div>
@@ -335,37 +343,38 @@
           <div>
             <div class="card-tag">Cloudflare Workers 24/7</div>
             <h3>Bot Telegram @BotNoSay_bot</h3>
-            <p>Bot asisten AI dengan penyimpanan profil permanen, berita real-time, peluncur 4 Mini App, dan mini game interaktif.</p>
+            <p>Bot asisten AI dengan penyimpanan profil permanen, berita real-time, peluncur Mini App, dan mini game interaktif.</p>
           </div>
           <a href="https://t.me/BotNoSay_bot" target="_blank" rel="noopener" class="card-btn">Coba di Telegram ↗</a>
         </div>
       </div>
     </section>
+
     <!-- Alur Kerja Aman -->
     <section id="alur">
       <div class="sec-title">
-        <h2>Alur Order Aman & Transparan</h2>
+        <h2>Alur Order Aman &amp; Transparan</h2>
         <p>Sistem kerja jelas agar kedua belah pihak sama-sama nyaman dan aman</p>
       </div>
       <div class="grid-2">
         <div class="step-box">
           <div class="step-num">1</div>
-          <h4>Isi Form & Deal di WhatsApp</h4>
-          <p>Kirim detail kebutuhan lewat form di bawah. Kami kirim ringkasan fitur, estimasi waktu, & biaya yang disepakati di chat WA.</p>
+          <h4>Isi Form &amp; Deal di WhatsApp</h4>
+          <p>Kirim detail kebutuhan lewat form di bawah. Kami kirim ringkasan fitur, estimasi waktu, &amp; biaya yang disepakati di chat WA.</p>
         </div>
         <div class="step-box">
           <div class="step-num">2</div>
-          <h4>DP 50% (QRIS Resmi) & Mulai Pengerjaan</h4>
+          <h4>DP 50% (QRIS Resmi) &amp; Mulai Pengerjaan</h4>
           <p>Setelah DP 50% terkonfirmasi masuk ke QRIS GoPay / DANA Bisnis resmi kami, pengerjaan langsung dimulai. *(Biaya pembelian domain baru dibayar penuh di awal).*</p>
         </div>
         <div class="step-box">
           <div class="step-num">3</div>
-          <h4>Cek Link Preview & Revisi Minor</h4>
+          <h4>Cek Link Preview &amp; Revisi Minor</h4>
           <p>Website yang sudah jadi bisa langsung Anda coba lewat link preview sementara. Gratis revisi minor hingga 2x (ganti teks, warna, atau foto).</p>
         </div>
         <div class="step-box">
           <div class="step-num">4</div>
-          <h4>Pelunasan 50% & Serah Terima Live</h4>
+          <h4>Pelunasan 50% &amp; Serah Terima Live</h4>
           <p>Setelah pelunasan masuk, website langsung dipasangkan ke domain Anda atau diserahkan file kodenya dalam kondisi siap pakai.</p>
         </div>
       </div>
@@ -381,7 +390,7 @@
       </div>
       <div class="faq-item">
         <h4>Kenapa bisa tanpa biaya sewa hosting bulanan?</h4>
-        <p>Kami merancang website statis & hybrid modern di infrastruktur cloud gratis (seperti GitHub Pages / Cloudflare Pages) yang cepat dan aman. Untuk usaha UMKM biasa, Anda cukup membayar perpanjangan nama domain (.com / .id) per tahun saja.</p>
+        <p>Kami merancang website statis &amp; hybrid modern di infrastruktur cloud gratis (seperti GitHub Pages / Cloudflare Pages) yang cepat dan aman. Untuk usaha UMKM biasa, Anda cukup membayar perpanjangan nama domain (.com / .id) per tahun saja.</p>
       </div>
       <div class="faq-item">
         <h4>Saya sudah punya domain lama, apakah bisa dipakai?</h4>
@@ -412,9 +421,9 @@
           <div class="field">
             <label for="paket">Layanan yang Dibutuhkan *</label>
             <select id="paket" required>
-              <option value="Website Katalog & Company Profile">Website Katalog & Company Profile</option>
+              <option value="Website Katalog & Company Profile">Website Katalog &amp; Company Profile</option>
               <option value="Website + Kalkulator / Web App Mini">Website + Kalkulator / Web App Mini</option>
-              <option value="Bot Telegram AI & Mini App Bisnis">Bot Telegram AI & Mini App Bisnis</option>
+              <option value="Bot Telegram AI & Mini App Bisnis">Bot Telegram AI &amp; Mini App Bisnis</option>
               <option value="Link-in-Bio / Redesign Web Lama">Link-in-Bio / Redesign Web Lama</option>
               <option value="Masih bingung, mau konsultasi dulu">Masih bingung, mau konsultasi dulu</option>
             </select>
@@ -429,6 +438,13 @@
             </select>
           </div>
           <div class="field">
+            <label for="referral">Kode Partner / Nama Pengajak (Opsional — Dapat Bonus Layanan!)</label>
+            <input type="text" id="referral" maxlength="24" placeholder="Kosongkan jika tidak ada, atau ketik kode teman (misal: BUDI)" />
+            <div class="bonus-box" id="bonusInfoBox">
+              🎁 Punya kode teman/partner? Masukkan di atas untuk dapat <strong>Bonus Gratis Setup 5 Produk Awal + 3 Poster/Stiker Promo AI</strong>!
+            </div>
+          </div>
+          <div class="field">
             <label for="catatan">Ceritakan Singkat Kebutuhan Anda (Opsional)</label>
             <textarea id="catatan" rows="3" placeholder="Misal: Sudah punya domain lama, butuh katalog 10 produk sofa dan tombol langsung ke WA Bisnis..."></textarea>
           </div>
@@ -440,14 +456,84 @@
 
   <footer>
     <p>© 2026 <strong>BHEY Web Studio</strong> • Dibangun dengan prinsip cepat, ringan, dan transparan.</p>
+    <button type="button" class="partner-trigger" onclick="bukaPartnerModal()">🤝 Buat Link Partner Marketing</button>
   </footer>
 
-  <a href="https://wa.me/6285710094609?text=Halo%20BHEY%20Web%20Studio%2C%20saya%20mau%20tanya%20soal%20pembuatan%20website." target="_blank" rel="noopener" class="float-wa">
+  <a id="floatWaBtn" href="https://wa.me/6285710094609?text=Halo%20BHEY%20Web%20Studio%2C%20saya%20mau%20tanya%20soal%20pembuatan%20website." target="_blank" rel="noopener" class="float-wa">
     💬 Chat WA
   </a>
 
+  <!-- Modal Pembuat Link Partner (Untuk Tim Marketing / Teman) -->
+  <div class="p-modal-bg" id="partnerModal">
+    <div class="p-modal">
+      <h3>🤝 Generator Link Partner BHEY</h3>
+      <p>Ketik nama/kodemu di bawah untuk dapat link khusus &amp; kalimat promosi WA. Setiap klien deal lewat kodemu dapat <b>Bonus Layanan Gratis</b> &amp; kamu dapat komisi!</p>
+      <div class="field" style="margin-bottom:8px;">
+        <input type="text" id="partnerInput" maxlength="20" placeholder="Ketik namamu (misal: BUDI)" oninput="updatePartnerPreview()" />
+      </div>
+      <div class="p-out" id="partnerLinkOut">https://vitvicstudio-creator.github.io/bhey-web-studio/?ref=PARTNER</div>
+      <div class="p-btn-row">
+        <button type="button" class="p-btn" onclick="copyPartnerLink()">🔗 Copy Link</button>
+        <button type="button" class="p-btn" onclick="copyPartnerPitch()">💬 Copy Teks WA</button>
+      </div>
+      <div style="margin-top:8px;">
+        <button type="button" class="p-btn sec" style="width:100%;" onclick="tutupPartnerModal()">Tutup</button>
+      </div>
+      <div id="partnerToast" style="font-size:0.78rem;color:#4ade80;margin-top:6px;min-height:18px;text-align:center;"></div>
+    </div>
+  </div>
+
   <script>
     const NOMOR_WA = "6285710094609";
+    const REF_STORAGE_KEY = "bhey_web_partner_ref";
+
+    function cleanRefCode(val) {
+      return String(val || "").trim().replace(/[^a-zA-Z0-9_-]/g, "").toUpperCase().slice(0, 24);
+    }
+
+    function loadActiveRef() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const urlRef = cleanRefCode(params.get("ref") || params.get("partner") || params.get("kode"));
+        if (urlRef) {
+          localStorage.setItem(REF_STORAGE_KEY, JSON.stringify({ code: urlRef, savedAt: Date.now() }));
+          return urlRef;
+        }
+        const saved = JSON.parse(localStorage.getItem(REF_STORAGE_KEY) || "null");
+        if (saved && saved.code && (Date.now() - saved.savedAt) < 7 * 86400000) {
+          return cleanRefCode(saved.code);
+        }
+      } catch (_) {}
+      return "";
+    }
+
+    function syncRefUI(code) {
+      const clean = cleanRefCode(code);
+      const heroBan = document.getElementById("refHeroBanner");
+      const heroName = document.getElementById("refHeroName");
+      const bonusBox = document.getElementById("bonusInfoBox");
+      const floatWa = document.getElementById("floatWaBtn");
+
+      if (clean) {
+        heroName.textContent = clean;
+        heroBan.classList.add("show");
+        bonusBox.innerHTML = `✅ Kode Partner <strong>${clean}</strong> aktif! Kamu otomatis berhak atas <strong>Bonus Gratis Setup 5 Produk Awal + 3 Poster/Stiker Promo AI</strong>.`;
+        const waDirect = `Halo BHEY Web Studio, saya mau tanya soal pembuatan website.\n• Kode Partner: ${clean} (Bonus Layanan Partner Aktif)`;
+        floatWa.href = `https://wa.me/${NOMOR_WA}?text=${encodeURIComponent(waDirect)}`;
+      } else {
+        heroBan.classList.remove("show");
+        bonusBox.innerHTML = `🎁 Punya kode teman/partner? Masukkan di atas untuk dapat <strong>Bonus Gratis Setup 5 Produk Awal + 3 Poster/Stiker Promo AI</strong>!`;
+        floatWa.href = `https://wa.me/${NOMOR_WA}?text=${encodeURIComponent("Halo BHEY Web Studio, saya mau tanya soal pembuatan website.")}`;
+      }
+    }
+
+    const activeRef = loadActiveRef();
+    const refInput = document.getElementById("referral");
+    if (activeRef) {
+      refInput.value = activeRef;
+    }
+    syncRefUI(refInput.value);
+    refInput.addEventListener("input", () => syncRefUI(refInput.value));
 
     function bukaLinkWA(url) {
       if (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.openLink) {
@@ -471,7 +557,12 @@
       const usaha = document.getElementById("usaha").value.trim();
       const paket = document.getElementById("paket").value;
       const budget = document.getElementById("budget").value;
+      const refCode = cleanRefCode(document.getElementById("referral").value);
       const catatan = document.getElementById("catatan").value.trim() || "-";
+
+      const refBaris = refCode
+        ? `• *Kode Partner/Marketing:* ${refCode} (🎁 Bonus Setup 5 Produk + 3 Poster/Stiker AI)`
+        : `• *Kode Partner/Marketing:* Langsung / Tanpa Kode`;
 
       const pesan =
 `Halo BHEY Web Studio! Saya mau pesan/konsultasi pembuatan proyek digital:
@@ -480,6 +571,7 @@
 • *Usaha/Bisnis:* ${usaha}
 • *Layanan:* ${paket}
 • *Perkiraan Budget:* ${budget}
+${refBaris}
 • *Catatan:* ${catatan}
 
 Mohon info estimasi & langkah selanjutnya ya. Terima kasih!`;
@@ -487,111 +579,74 @@ Mohon info estimasi & langkah selanjutnya ya. Terima kasih!`;
       const url = `https://wa.me/${NOMOR_WA}?text=${encodeURIComponent(pesan)}`;
       bukaLinkWA(url);
     }
+
+    // --- Generator Link Partner ---
+    function getPartnerBaseUrl() {
+      return "https://vitvicstudio-creator.github.io/bhey-web-studio/";
+    }
+    function updatePartnerPreview() {
+      const code = cleanRefCode(document.getElementById("partnerInput").value) || "PARTNER";
+      document.getElementById("partnerLinkOut").textContent = `${getPartnerBaseUrl()}?ref=${code}`;
+    }
+    function copyTextSafe(txt, okMsg) {
+      const toast = document.getElementById("partnerToast");
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(() => { toast.textContent = okMsg; }).catch(() => {
+          prompt("Salin teks ini:", txt);
+        });
+      } else {
+        prompt("Salin teks ini:", txt);
+      }
+    }
+    function copyPartnerLink() {
+      const code = cleanRefCode(document.getElementById("partnerInput").value) || "PARTNER";
+      copyTextSafe(`${getPartnerBaseUrl()}?ref=${code}`, `✅ Link partner ${code} berhasil disalin!`);
+    }
+    function copyPartnerPitch() {
+      const code = cleanRefCode(document.getElementById("partnerInput").value) || "PARTNER";
+      const link = `${getPartnerBaseUrl()}?ref=${code}`;
+      const pitch = `Halo Kak, maaf ganggu waktunya 🙏\nAku lagi bantu promoin jasa pembuatan Website Katalog UMKM & Bot AI di BHEY Web Studio (tanpa biaya server bulanan, bayar 1x aja).\n\nKalau daftar lewat link aku di bawah ini, otomatis dapat *Bonus Gratis Setup 5 Produk Awal + 3 Poster/Stiker Promo AI*!\n\nCek info & contohnya di sini ya Kak:\n${link}`;
+      copyTextSafe(pitch, `✅ Teks promosi WA untuk ${code} siap di-paste!`);
+    }
+    function bukaPartnerModal() {
+      updatePartnerPreview();
+      document.getElementById("partnerToast").textContent = "";
+      document.getElementById("partnerModal").classList.add("show");
+    }
+    function tutupPartnerModal() {
+      document.getElementById("partnerModal").classList.remove("show");
+    }
   </script>
 
   <!-- === MULAI BHEY SMART PROMO BANNER === -->
 <style>
   #bhey-promo-bar {
-    position: fixed;
-    bottom: 10px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: calc(100% - 20px);
-    max-width: 420px;
+    position: fixed; bottom: 10px; left: 50%; transform: translateX(-50%);
+    width: calc(100% - 20px); max-width: 420px;
     background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-    border: 1.5px solid #f59e0b;
-    border-radius: 14px;
-    padding: 8px 10px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-    z-index: 9990;
-    font-family: system-ui, -apple-system, sans-serif;
-    overflow: hidden;
+    border: 1.5px solid #f59e0b; border-radius: 14px; padding: 8px 10px;
+    display: flex; align-items: center; gap: 10px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35); z-index: 9990;
+    font-family: system-ui, -apple-system, sans-serif; overflow: hidden;
     transition: opacity 0.25s ease, transform 0.25s ease;
   }
   #bhey-promo-bar * { box-sizing: border-box; }
-  /* Efek kilau cahaya bergerak */
   #bhey-promo-bar::after {
-    content: "";
-    position: absolute;
-    top: 0; left: -120%;
-    width: 60%; height: 100%;
+    content: ""; position: absolute; top: 0; left: -120%; width: 60%; height: 100%;
     background: linear-gradient(90deg, transparent, rgba(255,255,255,0.12), transparent);
-    transform: skewX(-20deg);
-    animation: bheyShine 4.5s infinite;
-    pointer-events: none;
+    transform: skewX(-20deg); animation: bheyShine 4.5s infinite; pointer-events: none;
   }
-  @keyframes bheyShine {
-    0%, 65% { left: -120%; }
-    100% { left: 160%; }
-  }
+  @keyframes bheyShine { 0%, 65% { left: -120%; } 100% { left: 160%; } }
   #bhey-promo-bar.bhey-hidden { display: none !important; }
-  .bhey-p-icon {
-    font-size: 24px;
-    flex-shrink: 0;
-    animation: bheyBounce 2s infinite;
-  }
-  @keyframes bheyBounce {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-2px); }
-  }
-  .bhey-p-body {
-    flex: 1;
-    min-width: 0;
-    transition: opacity 0.25s ease, transform 0.25s ease;
-  }
+  .bhey-p-icon { font-size: 24px; flex-shrink: 0; animation: bheyBounce 2s infinite; }
+  @keyframes bheyBounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2px); } }
+  .bhey-p-body { flex: 1; min-width: 0; transition: opacity 0.25s ease, transform 0.25s ease; }
   .bhey-p-body.fade { opacity: 0; transform: translateY(4px); }
-  .bhey-p-tag {
-    display: inline-block;
-    font-size: 9px;
-    font-weight: 800;
-    background: #f59e0b;
-    color: #0f172a;
-    padding: 1px 5px;
-    border-radius: 4px;
-    letter-spacing: 0.4px;
-    margin-bottom: 2px;
-  }
-  .bhey-p-title {
-    color: #f8fafc;
-    font-size: 12px;
-    font-weight: 800;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .bhey-p-desc {
-    color: #cbd5e1;
-    font-size: 10.5px;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .bhey-p-cta {
-    background: linear-gradient(135deg, #f59e0b, #fbbf24);
-    color: #0f172a;
-    text-decoration: none;
-    font-size: 11px;
-    font-weight: 800;
-    padding: 6px 10px;
-    border-radius: 9px;
-    flex-shrink: 0;
-    box-shadow: 0 2px 8px rgba(245, 158, 11, 0.35);
-  }
-  .bhey-p-close {
-    background: rgba(255,255,255,0.12);
-    border: none;
-    color: #cbd5e1;
-    width: 20px; height: 20px;
-    border-radius: 50%;
-    font-size: 12px;
-    line-height: 1;
-    cursor: pointer;
-    flex-shrink: 0;
-    padding: 0;
-  }
+  .bhey-p-tag { display: inline-block; font-size: 9px; font-weight: 800; background: #f59e0b; color: #0f172a; padding: 1px 5px; border-radius: 4px; letter-spacing: 0.4px; margin-bottom: 2px; }
+  .bhey-p-title { color: #f8fafc; font-size: 12px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .bhey-p-desc { color: #cbd5e1; font-size: 10.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .bhey-p-cta { background: linear-gradient(135deg, #f59e0b, #fbbf24); color: #0f172a; text-decoration: none; font-size: 11px; font-weight: 800; padding: 6px 10px; border-radius: 9px; flex-shrink: 0; box-shadow: 0 2px 8px rgba(245, 158, 11, 0.35); }
+  .bhey-p-close { background: rgba(255,255,255,0.12); border: none; color: #cbd5e1; width: 20px; height: 20px; border-radius: 50%; font-size: 12px; line-height: 1; cursor: pointer; flex-shrink: 0; padding: 0; }
 </style>
 
 <div id="bhey-promo-bar" role="region" aria-label="Promo BHEY Studio">
@@ -609,6 +664,8 @@ Mohon info estimasi & langkah selanjutnya ya. Terima kasih!`;
 (() => {
   const SLIDES = [
     { match: 'bhey-ai-demo', icon: '🤖', title: 'BHEY-AI v2.1 (Gratis!)', desc: 'Bikin gambar Flux, Stiker GIF & Chat AI', url: 'https://vitvicstudio-creator.github.io/bhey-ai-demo/' },
+    { match: 'bhey-death-drive', icon: '🏎️', title: 'BHEY Death Drive', desc: 'Balap maut 4 jalur + Nitro & Mobil Gila!', url: 'https://vitvicstudio-creator.github.io/bhey-death-drive/' },
+    { match: 'bhey-colorline', icon: '🧩', title: 'Color Line: Chaos', desc: 'Puzzle 6x6 vs Bom & Tuyul Usil 😈', url: 'https://vitvicstudio-creator.github.io/bhey-colorline/' },
     { match: 'bhey-snake', icon: '🐍', title: 'Cyber Snake Arcade', desc: 'Ular neon retro 20x20, seru & ringan!', url: 'https://vitvicstudio-creator.github.io/bhey-snake/' },
     { match: 'bhey-tap-arena', icon: '⚡', title: 'BHEY Tap Arena', desc: 'Adu cepat 15 detik vs Boss SayNo!', url: 'https://vitvicstudio-creator.github.io/bhey-tap-arena/' },
     { match: 'bhey-tap-chill', icon: '🫧', title: 'BHEY Tap & Chill', desc: 'Pecah gelembung santai + Mode Banjir Emas', url: 'https://vitvicstudio-creator.github.io/bhey-tap-chill/' },
@@ -624,7 +681,6 @@ Mohon info estimasi & langkah selanjutnya ya. Terima kasih!`;
   const elCta = document.getElementById('bhey-p-cta');
   const btnClose = document.getElementById('bhey-p-close');
 
-  // Filter otomatis biar tidak promosiin halaman yang sedang dibuka
   const curUrl = window.location.href;
   const list = SLIDES.filter(s => !curUrl.includes(s.match));
   const pool = list.length ? list : SLIDES;
@@ -646,14 +702,13 @@ Mohon info estimasi & langkah selanjutnya ya. Terima kasih!`;
   let timer = setInterval(() => {
     idx = (idx + 1) % pool.length;
     renderSlide(true);
-  }, 4500); // Ganti slide tiap 4.5 detik
+  }, 4500);
 
   btnClose.addEventListener('click', () => {
     clearInterval(timer);
     bar.classList.add('bhey-hidden');
   });
 
-  // Kontrol khusus untuk integrasi AdMob di PoinKita
   window.BheyBanner = {
     hide: () => bar.classList.add('bhey-hidden'),
     show: () => bar.classList.remove('bhey-hidden')
