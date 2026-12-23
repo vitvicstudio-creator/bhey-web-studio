@@ -482,6 +482,9 @@
       <div class="p-btn-row">
         <button type="button" class="p-btn" onclick="copyPartnerLink()">🔗 Copy Link</button>
         <button type="button" class="p-btn" onclick="copyPartnerPitch()">💬 Copy Teks WA</button>
+        <button type="button" class="wa-btn" style="margin-top:8px; padding:10px; font-size:13px;" onclick="kirimDaftarPartnerWA()">
+          ✅ Wajib: Daftarkan Kodemu ke WA Admin
+        </button>
       </div>
       <div style="margin-top:8px;">
         <button type="button" class="p-btn sec" style="width:100%;" onclick="tutupPartnerModal()">Tutup</button>
@@ -614,6 +617,19 @@ Mohon info estimasi & langkah selanjutnya ya. Terima kasih!`;
       const link = `${getPartnerBaseUrl()}?ref=${code}`;
       const pitch = `Halo Kak, maaf ganggu waktunya 🙏\nAku lagi bantu promoin jasa pembuatan Website Katalog UMKM & Bot AI di BHEY Web Studio (tanpa biaya server bulanan, bayar 1x aja).\n\nKalau daftar lewat link aku di bawah ini, otomatis dapat *Bonus Gratis Setup 5 Produk Awal + 3 Poster/Stiker Promo AI*!\n\nCek info & contohnya di sini ya Kak:\n${link}`;
       copyTextSafe(pitch, `✅ Teks promosi WA untuk ${code} siap di-paste!`);
+    }
+    function kirimDaftarPartnerWA() {
+      const code = cleanRefCode(document.getElementById("partnerInput").value) || "BUDI4609";
+      const pesan =
+`Halo Admin BHEY Web Studio! Saya mau mendaftarkan Kode Partner saya agar tercatat resmi untuk pencairan komisi:
+
+• *Kode Pilihan Saya:* ${code}
+• *Nama Lengkap:* ...
+• *Kota Domisili:* ...
+• *Rekening / DANA / GoPay:* ...
+
+Mohon dicatat ya Admin. Terima kasih!`;
+      bukaLinkWA(`https://wa.me/${NOMOR_WA}?text=${encodeURIComponent(pesan)}`);
     }
     function bukaPartnerModal() {
       updatePartnerPreview();
