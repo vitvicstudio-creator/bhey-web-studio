@@ -631,21 +631,7 @@ Mohon info estimasi & langkah selanjutnya ya. Terima kasih!`;
     if (new URLSearchParams(window.location.search).get("admin") === "1") bukaPartnerModal();
 
     // Override prefix kode Marketing biar selalu pakai "MK-"
-    const _origClean = cleanRefCode;
-    updatePartnerPreview = function () {
-      const raw = _origClean(document.getElementById("partnerInput").value).replace(/^MK-/, "") || "BUDI";
-      document.getElementById("partnerLinkOut").textContent = `${getPartnerBaseUrl()}?ref=MK-${raw}`;
-    };
-    copyPartnerLink = function () {
-      const raw = _origClean(document.getElementById("partnerInput").value).replace(/^MK-/, "") || "BUDI";
-      copyTextSafe(`${getPartnerBaseUrl()}?ref=MK-${raw}`, `✅ Link Marketing MK-${raw} disalin!`);
-    };
-    copyPartnerPitch = function () {
-      const raw = _origClean(document.getElementById("partnerInput").value).replace(/^MK-/, "") || "BUDI";
-      const link = `${getPartnerBaseUrl()}?ref=MK-${raw}`;
-      const pitch = `Halo Kak, maaf ganggu waktunya 🙏\nAku lagi bantu promoin jasa pembuatan Website Katalog UMKM & Bot AI di BHEY Web Studio (tanpa biaya server bulanan, bayar 1x aja).\n\nKalau daftar lewat link di bawah ini, otomatis dapat *Bonus Gratis Setup 5 Produk Awal + 3 Poster/Stiker Promo AI*!\n\nCek info & contohnya di sini ya Kak:\n${link}`;
-      copyTextSafe(pitch, `✅ Teks WA Marketing MK-${raw} siap kirim ke temanmu!`);
-    };
+    
   </script>
 
   <!-- === MULAI BHEY SMART PROMO BANNER === -->
